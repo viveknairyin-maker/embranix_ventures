@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <text x="10" y="40" font-family="'Bebas Neue', sans-serif" font-size="28" fill="#000000" letter-spacing="1">LETTR</text>
+  <text x="75" y="40" font-family="'DM Sans', sans-serif" font-weight="700" font-size="24" fill="#755B00" letter-spacing="1">BLACK</text>
+  <line x1="10" y1="46" x2="160" y2="46" stroke="#755B00" stroke-width="1.5"/>
+</svg>

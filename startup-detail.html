@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View detailed acquisition metrics, product overview, and founding team of our portfolio startups.">
+  <title>Startup Detail — Embranix Ventures</title>
+  <link rel="icon" type="image/x-icon" href="assets/logo/embranix-logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .founder-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-top: 40px;
+      background-color: var(--color-surface-low);
+      padding: 40px;
+      border: 1px solid var(--color-border);
+    }
+    
+    @media (max-width: 768px) {
+      .founder-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 30px 20px;
+      }
+      .founder-img-container {
+        margin: 0 auto 24px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/logo/embranix-logo.svg" alt="Embranix Ventures Logo">
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="startups.html" class="nav-link">Startups</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="apply.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 12px;">Apply to Program</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle Navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer">
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="startups.html" class="nav-link">Startups</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+    </ul>
+    <div class="nav-actions" style="margin-top: 24px;">
+      <a href="apply.html" class="btn btn-secondary">Apply to Program</a>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div id="detail-loading" class="section" style="padding-top: 140px; text-align: center;">
+    <div class="container">
+      <p class="body-lg">Loading startup details...</p>
+    </div>
+  </div>
+
+  <!-- Error / Not Found State -->
+  <div id="detail-not-found" class="section" style="padding-top: 140px; text-align: center; display: none;">
+    <div class="container">
+      <h1 class="display-lg" style="margin-bottom: 24px; color: var(--color-primary);">Startup Not Found</h1>
+      <p class="body-lg" style="margin-bottom: 40px; color: var(--color-on-surface-variant);">The requested venture could not be found in our records.</p>
+      <a href="startups.html" class="btn btn-outlined">&larr; Back to Startups</a>
+    </div>
+  </div>
+
+  <!-- Detail Content (Dynamically Populated) -->
+  <div id="detail-content" style="display: none;">
+    <!-- Hero Section -->
+    <header class="section" style="padding-top: 140px; padding-bottom: 80px; text-align: center; border-bottom: 1px solid var(--color-border); background-color: var(--color-surface-low);">
+      <div class="container" style="max-width: 800px;">
+        <div style="height: 60px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 32px; background-color: #FFFFFF; padding: 12px; border: 1px solid var(--color-border);">
+          <img id="detail-logo" src="" alt="" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+        </div>
+        <h1 id="detail-name" class="display-lg" style="margin-bottom: 16px; font-size: 56px;"></h1>
+        <p id="detail-tagline" class="body-lg" style="margin-bottom: 32px; font-weight: 500; color: var(--color-primary);"></p>
+        <a id="detail-url" href="" target="_blank" class="btn btn-secondary">Visit Website &rarr;</a>
+      </div>
+    </header>
+
+    <!-- Detailed content -->
+    <section class="section">
+      <div class="container" style="max-width: 900px;">
+        
+        <div class="grid-2" style="gap: 48px; margin-bottom: 60px; align-items: start;">
+          <div>
+            <h2 class="headline-md" style="margin-bottom: 24px;">Acquisition Overview</h2>
+            <p id="detail-description" class="body-lg" style="line-height: 1.7;"></p>
+          </div>
+          
+          <!-- Equity Callout Block -->
+          <div style="background-color: var(--color-primary); color: #FFFFFF; padding: 48px; text-align: center; border: 1px solid var(--color-border);">
+            <div id="detail-equity" class="display-lg text-gold" style="font-size: 80px; line-height: 1; margin-bottom: 12px;"></div>
+            <h3 class="label-caps text-white" style="letter-spacing: 0.15em; font-weight: 700;">EQUITY. ALWAYS.</h3>
+          </div>
+        </div>
+
+        <!-- Meta info strip -->
+        <div class="hairline-top hairline-bottom" style="padding: 24px 0; margin-bottom: 60px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="label-caps">Tags:</span>
+            <div id="detail-tags" class="card-tags" style="margin-bottom: 0;"></div>
+          </div>
+          <div style="display: flex; gap: 40px;">
+            <div>
+              <span class="label-caps" style="display: block; margin-bottom: 4px;">Acquired</span>
+              <span id="detail-year" style="font-weight: 700; font-size: 14px;"></span>
+            </div>
+            <div>
+              <span class="label-caps" style="display: block; margin-bottom: 4px;">Status</span>
+              <span id="detail-status" class="pill-badge" style="display: inline-block;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Founder spotlight -->
+        <div class="hairline-top" style="padding-top: 40px;">
+          <p class="label-caps" style="margin-bottom: 8px;">Governance</p>
+          <h2 class="headline-md">THE FOUNDING TEAM</h2>
+          
+          <div class="founder-card">
+            <div class="founder-img-container">
+              <img id="detail-founder-img" src="" alt="">
+            </div>
+            <div>
+              <h3 id="detail-founder-name" class="headline-sm" style="margin-bottom: 4px;"></h3>
+              <p id="detail-founder-title" class="label-caps" style="margin-bottom: 16px;"></p>
+              <p id="detail-founder-bio" class="body-md" style="line-height: 1.7;"></p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 60px; text-align: center;">
+          <a href="startups.html" class="btn btn-outlined">&larr; Back to Startups</a>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid-2">
+        <div class="footer-brand">
+          <h2>EMBRANIX VENTURES</h2>
+          <p class="body-md" style="color: #A0A0A0; max-width: 380px; margin-bottom: 24px;">Bridging collegiate raw brilliance with institutional global markets.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link">LinkedIn</a>
+            <a href="#" class="footer-social-link">Twitter</a>
+            <a href="#" class="footer-social-link">Instagram</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Company</h4>
+            <ul class="footer-menu">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="about.html" class="footer-link">About Us</a></li>
+              <li><a href="portfolio.html" class="footer-link">Portfolio</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Programs</h4>
+            <ul class="footer-menu">
+              <li><a href="how-it-works.html" class="footer-link">How It Works</a></li>
+              <li><a href="apply.html" class="footer-link">Apply Now</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Contact</h4>
+            <ul class="footer-menu">
+              <li><a href="mailto:partner@embranix.vc" class="footer-link">partner@embranix.vc</a></li>
+              <li><a href="tel:+18005550199" class="footer-link">+1 (800) 555-0199</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-info">
+          <span>&copy; 2025 Embranix Ventures. All rights reserved.</span>
+          <span>Standardized Portfolio Governance.</span>
+        </div>
+        <p class="footer-disclaimer">Embranix acquires equity in student-led startups. All partnerships are equity-based, not valuation-based.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/startups.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      
+      const loadingEl = document.getElementById('detail-loading');
+      const notFoundEl = document.getElementById('detail-not-found');
+      const contentEl = document.getElementById('detail-content');
+      
+      if (!id || typeof STARTUPS === 'undefined') {
+        loadingEl.style.display = 'none';
+        notFoundEl.style.display = 'block';
+        return;
+      }
+      
+      const startup = STARTUPS.find(s => s.id === id);
+      
+      if (!startup) {
+        loadingEl.style.display = 'none';
+        notFoundEl.style.display = 'block';
+      } else {
+        loadingEl.style.display = 'none';
+        contentEl.style.display = 'block';
+        renderStartupDetail(startup);
+      }
+    });
+
+    function renderStartupDetail(startup) {
+      document.title = `${startup.name} — Embranix Ventures Portfolio`;
+      
+      // Populate fields
+      document.getElementById('detail-logo').src = startup.logo;
+      document.getElementById('detail-logo').alt = `${startup.name} Logo`;
+      document.getElementById('detail-name').textContent = startup.name;
+      document.getElementById('detail-tagline').textContent = startup.tagline;
+      
+      const urlBtn = document.getElementById('detail-url');
+      if (startup.url) {
+        urlBtn.href = startup.url;
+        urlBtn.style.display = 'inline-block';
+      } else {
+        urlBtn.style.display = 'none';
+      }
+      
+      document.getElementById('detail-description').textContent = startup.description;
+      document.getElementById('detail-equity').textContent = `${startup.equity}%`;
+      document.getElementById('detail-year').textContent = startup.acquiredYear;
+      document.getElementById('detail-status').textContent = startup.status;
+      
+      // Tags
+      const tagsContainer = document.getElementById('detail-tags');
+      tagsContainer.innerHTML = startup.tags.map(tag => `<span class="pill-badge">${tag}</span>`).join('');
+      
+      // Founder Spotlight
+      document.getElementById('detail-founder-img').src = startup.founderImage;
+      document.getElementById('detail-founder-img').alt = startup.founderName;
+      document.getElementById('detail-founder-name').textContent = startup.founderName;
+      document.getElementById('detail-founder-title').textContent = startup.founderTitle;
+      document.getElementById('detail-founder-bio').textContent = startup.founderBio;
+      
+      // Re-run image error check for dynamically loaded tags
+      if (typeof setupImageFallbacks === 'function') {
+        setupImageFallbacks();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <path d="M15 15 C 25 35, 35 15, 45 35 C 55 15, 65 35, 75 15" fill="none" stroke="#755B00" stroke-width="2"/>
+  <path d="M15 35 C 25 15, 35 35, 45 15 C 55 35, 65 15, 75 35" fill="none" stroke="#000000" stroke-width="2"/>
+  <text x="90" y="40" font-family="'Bebas Neue', sans-serif" font-size="32" fill="#000000" letter-spacing="1">PROGEN5</text>
+</svg>

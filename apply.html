@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply to the Embranix Ventures program. Tell us about your startup, team, university, and product stage.">
+  <title>Apply to Program — Embranix Ventures</title>
+  <link rel="icon" type="image/x-icon" href="assets/logo/embranix-logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/logo/embranix-logo.svg" alt="Embranix Ventures Logo">
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="startups.html" class="nav-link">Startups</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="apply.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 12px;">Apply to Program</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle Navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer">
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="startups.html" class="nav-link">Startups</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+    </ul>
+    <div class="nav-actions" style="margin-top: 24px;">
+      <a href="apply.html" class="btn btn-secondary">Apply to Program</a>
+    </div>
+  </div>
+
+  <!-- Apply Form Section -->
+  <section class="section reveal-up" style="padding-top: 140px; padding-bottom: 120px;">
+    <div class="container" style="max-width: 700px;">
+      <p class="label-caps" style="margin-bottom: 24px; text-align: center;">Get in Touch</p>
+      <h1 class="display-lg" style="text-align: center; margin-bottom: 16px;">Tell Us About Your Startup.</h1>
+      <p class="body-lg" style="text-align: center; margin-bottom: 60px;">
+        We acquire equity in collegiate innovation. Submit details of your venture, and our technical partners will review it.
+      </p>
+
+      <!-- Success Panel -->
+      <div id="success-panel" class="success-panel">
+        <div class="success-icon">&checkmark;</div>
+        <h2 class="display-lg" style="margin-bottom: 16px;">Application Submitted</h2>
+        <p class="body-lg" style="margin-bottom: 32px; color: var(--color-on-surface-variant);">
+          We've received your application. Our team will review your project and reach out within 5&ndash;7 business days.
+        </p>
+        <a href="index.html" class="btn btn-outlined">Back to Home</a>
+      </div>
+
+      <!-- Application Form -->
+      <form id="apply-form" novalidate>
+        <div class="form-group">
+          <label for="fullName" class="form-label label-caps">Full Name</label>
+          <input type="text" id="fullName" name="fullName" class="form-input" placeholder="Aris Mehta">
+          <div class="form-error">Full Name is required.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label label-caps">Email Address</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="founder@university.edu">
+          <div class="form-error">Email Address is required.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="university" class="form-label label-caps">University / College Name</label>
+          <input type="text" id="university" name="university" class="form-input" placeholder="Indian Institute of Science">
+          <div class="form-error">University is required.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="startupName" class="form-label label-caps">Startup Name</label>
+          <input type="text" id="startupName" name="startupName" class="form-input" placeholder="LettrBlack">
+          <div class="form-error">Startup Name is required.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="tagline" class="form-label label-caps">One-line startup description</label>
+          <input type="text" id="tagline" name="tagline" class="form-input" placeholder="Collaborative editor for scholarly paper writing.">
+          <div class="form-error">One-line description is required.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="problem" class="form-label label-caps">What problem does your startup solve?</label>
+          <textarea id="problem" name="problem" class="form-textarea" placeholder="Describe the problem, target audience, and how your software addresses it."></textarea>
+          <div class="form-error">Problem description is required.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="stage" class="form-label label-caps">What stage are you at?</label>
+          <select id="stage" name="stage" class="form-select">
+            <option value="" disabled selected>Select startup stage</option>
+            <option value="Idea">Idea</option>
+            <option value="MVP">MVP / Prototype</option>
+            <option value="Early Revenue">Early Revenue</option>
+            <option value="Scaling">Scaling</option>
+          </select>
+          <div class="form-error">Please select your startup stage.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="teamSize" class="form-label label-caps">Team Size</label>
+          <input type="number" id="teamSize" name="teamSize" class="form-input" placeholder="3" min="1">
+          <div class="form-error">Team size is required.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="website" class="form-label label-caps">Startup Website URL (Optional)</label>
+          <input type="url" id="website" name="website" class="form-input" placeholder="https://lettrblack.in">
+          <div class="form-error">Please enter a valid URL.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="referral" class="form-label label-caps">How did you hear about Embranix? (Optional)</label>
+          <select id="referral" name="referral" class="form-select">
+            <option value="" disabled selected>Select an option</option>
+            <option value="University Campus Event">University Campus Event</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Founder Referral">Founder Referral</option>
+            <option value="Press / Publication">Press / Publication</option>
+            <option value="Other">Other</option>
+          </select>
+          <div class="form-error"></div>
+        </div>
+
+        <div style="margin-top: 40px; text-align: center;">
+          <button type="submit" class="btn btn-secondary" style="width: 100%;">SUBMIT APPLICATION &rarr;</button>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid-2">
+        <div class="footer-brand">
+          <h2>EMBRANIX VENTURES</h2>
+          <p class="body-md" style="color: #A0A0A0; max-width: 380px; margin-bottom: 24px;">Bridging collegiate raw brilliance with institutional global markets.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link">LinkedIn</a>
+            <a href="#" class="footer-social-link">Twitter</a>
+            <a href="#" class="footer-social-link">Instagram</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Company</h4>
+            <ul class="footer-menu">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="about.html" class="footer-link">About Us</a></li>
+              <li><a href="portfolio.html" class="footer-link">Portfolio</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Programs</h4>
+            <ul class="footer-menu">
+              <li><a href="how-it-works.html" class="footer-link">How It Works</a></li>
+              <li><a href="apply.html" class="footer-link">Apply Now</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Contact</h4>
+            <ul class="footer-menu">
+              <li><a href="mailto:partner@embranix.vc" class="footer-link">partner@embranix.vc</a></li>
+              <li><a href="tel:+18005550199" class="footer-link">+1 (800) 555-0199</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-info">
+          <span>&copy; 2025 Embranix Ventures. All rights reserved.</span>
+          <span>Standardized Portfolio Governance.</span>
+        </div>
+        <p class="footer-disclaimer">Embranix acquires equity in student-led startups. All partnerships are equity-based, not valuation-based.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/apply.js"></script>
+</body>
+</html>

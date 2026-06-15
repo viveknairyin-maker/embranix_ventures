@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View our featured portfolio case study on LettrBlack, a collaborative scientific research platform.">
+  <title>Portfolio Spotlight: LettrBlack — Embranix Ventures</title>
+  <link rel="icon" type="image/x-icon" href="assets/logo/embranix-logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .case-study-hero {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding-top: 140px;
+      padding-bottom: 80px;
+      border-bottom: 1px solid #2C2C2C;
+    }
+    
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      padding: 32px 0;
+      margin: 60px 0;
+    }
+
+    .stats-cell {
+      text-align: center;
+    }
+
+    .stats-cell-val {
+      font-family: var(--font-display);
+      font-size: 48px;
+      color: var(--color-secondary);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .founder-card {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-top: 40px;
+      background-color: var(--color-surface-low);
+      padding: 40px;
+      border: 1px solid var(--color-border);
+    }
+
+    @media (max-width: 768px) {
+      .founder-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 30px 20px;
+      }
+      .founder-img-container {
+        margin: 0 auto 24px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <img src="assets/logo/embranix-logo.svg" alt="Embranix Ventures Logo">
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="startups.html" class="nav-link">Startups</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="apply.html" class="btn btn-secondary" style="padding: 10px 20px; font-size: 12px;">Apply to Program</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle Navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer">
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="startups.html" class="nav-link">Startups</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+    </ul>
+    <div class="nav-actions" style="margin-top: 24px;">
+      <a href="apply.html" class="btn btn-secondary">Apply to Program</a>
+    </div>
+  </div>
+
+  <!-- Hero Banner -->
+  <section class="case-study-hero reveal-up">
+    <div class="container">
+      <div style="background-color: #FFFFFF; padding: 20px; width: 180px; height: 60px; display: flex; align-items: center; justify-content: center; margin-bottom: 32px;">
+        <img src="assets/startups/lettrblack/logo.svg" alt="LettrBlack Logo" style="max-height: 100%; max-width: 100%;">
+      </div>
+      <p class="label-caps text-gold" style="margin-bottom: 16px;">Acquisition Case Study</p>
+      <h1 class="display-lg" style="color: #FFFFFF; font-size: 56px; line-height: 1.1; margin-bottom: 24px;">LETTRBLACK</h1>
+      <p class="body-lg" style="color: #CCCCCC; max-width: 800px;">
+        Reimagining the scientific publishing pipeline through a unified, collaborative editorial environment for researchers worldwide.
+      </p>
+    </div>
+  </section>
+
+  <!-- Case Study Content -->
+  <section class="section reveal-up">
+    <div class="container" style="max-width: 900px;">
+      
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stats-cell">
+          <div class="stats-cell-val">47%</div>
+          <div class="label-caps">EQUITY ACQUIRED</div>
+        </div>
+        <div class="stats-cell">
+          <div class="stats-cell-val">2025</div>
+          <div class="label-caps">YEAR ACQUIRED</div>
+        </div>
+        <div class="stats-cell">
+          <div class="stats-cell-val">ACTIVE</div>
+          <div class="label-caps">PORTFOLIO STATUS</div>
+        </div>
+      </div>
+
+      <!-- Overview -->
+      <div style="margin-bottom: 60px;">
+        <h2 class="headline-md" style="margin-bottom: 24px;">Executive Overview</h2>
+        <p class="body-lg" style="margin-bottom: 24px;">
+          LettrBlack is a modern, collaborative editorial platform designed to streamline scientific research paper writing. It integrates real-time document editing, reference management, and direct journal submission in one browser-based workspace. Founded by a student from the Indian Institute of Science, LettrBlack aims to accelerate scientific discovery by eliminating administrative bottlenecks in publishing.
+        </p>
+        <p class="body-md" style="color: var(--color-on-surface-variant);">
+          Prior to acquisition, LettrBlack operated as a localized laboratory tool. Embranix identified the startup's potential during our IISc campus technical review. By taking over product engineering, we refactored their real-time operational engine to handle thousands of concurrent scholarly collaborators and established licensing tracks with institutional databases.
+        </p>
+      </div>
+
+      <!-- Problem & Solution Grid -->
+      <div class="grid-2" style="margin-bottom: 80px; gap: 32px;">
+        <div class="card" style="background-color: transparent; border-color: var(--color-border);">
+          <h3 class="headline-sm" style="margin-bottom: 16px; color: var(--color-secondary);">THE CHALLENGE</h3>
+          <p class="body-md">Scientific writing was highly fragmented. Researchers draft papers in legacy word processors, manage citations in secondary managers, and navigate dense manual submission forms for each scientific journal, causing delay and citation inaccuracies.</p>
+        </div>
+        <div class="card" style="background-color: transparent; border-color: var(--color-secondary);">
+          <h3 class="headline-sm" style="margin-bottom: 16px; color: var(--color-primary);">THE SOLUTION</h3>
+          <p class="body-md">LettrBlack consolidates drafting, citation lookups, and formatting into a single collaborative document editor. Embranix engineered direct integration bridges that auto-format manuscripts and submit them to journals in 1 click.</p>
+        </div>
+      </div>
+
+      <!-- Founding Team Section -->
+      <div class="hairline-top" style="padding-top: 40px;">
+        <p class="label-caps" style="margin-bottom: 8px;">Governance</p>
+        <h2 class="headline-md">THE FOUNDING TEAM</h2>
+        
+        <div class="founder-card">
+          <div class="founder-img-container" style="width: 180px; height: 180px; margin-bottom: 0;">
+            <img src="assets/startups/lettrblack/founder.jpg" alt="Aris Mehta">
+          </div>
+          <div>
+            <h3 class="headline-sm" style="margin-bottom: 4px;">Aris Mehta</h3>
+            <p class="label-caps" style="color: var(--color-secondary); margin-bottom: 16px;">Co-Founder & CEO</p>
+            <p class="body-md" style="line-height: 1.7; color: var(--color-on-surface-variant);">
+              Aris Mehta is a computer science student at the Indian Institute of Science (IISc). Distressed by the slow, fragmented process of writing his first peer-reviewed biology paper, he coded the first prototype of LettrBlack to streamline scholarly publications. Aris was named a Thiel Fellow finalist in 2024. Following the acquisition, Aris continues to lead LettrBlack's strategic vision, working alongside Embranix engineers to scale the platform globally.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 60px; text-align: center;">
+        <a href="startups.html" class="btn btn-outlined">&larr; Back to Startups</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid-2">
+        <div class="footer-brand">
+          <h2>EMBRANIX VENTURES</h2>
+          <p class="body-md" style="color: #A0A0A0; max-width: 380px; margin-bottom: 24px;">Bridging collegiate raw brilliance with institutional global markets.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link">LinkedIn</a>
+            <a href="#" class="footer-social-link">Twitter</a>
+            <a href="#" class="footer-social-link">Instagram</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Company</h4>
+            <ul class="footer-menu">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="about.html" class="footer-link">About Us</a></li>
+              <li><a href="portfolio.html" class="footer-link">Portfolio</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Programs</h4>
+            <ul class="footer-menu">
+              <li><a href="how-it-works.html" class="footer-link">How It Works</a></li>
+              <li><a href="apply.html" class="footer-link">Apply Now</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label-caps footer-column-title" style="color: #FFFFFF;">Contact</h4>
+            <ul class="footer-menu">
+              <li><a href="mailto:partner@embranix.vc" class="footer-link">partner@embranix.vc</a></li>
+              <li><a href="tel:+18005550199" class="footer-link">+1 (800) 555-0199</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-info">
+          <span>&copy; 2025 Embranix Ventures. All rights reserved.</span>
+          <span>Standardized Portfolio Governance.</span>
+        </div>
+        <p class="footer-disclaimer">Embranix acquires equity in student-led startups. All partnerships are equity-based, not valuation-based.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
